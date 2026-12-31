@@ -1,5 +1,26 @@
+
+let songs = [
+    "21 Savage - a lot (Official Video) ft. J. Cole.mp3",
+    "Bachke Bachke (Full Video) Karan Aujla I Ikky _ Latest Punjabi Songs 2023.mp3",
+    "Central Cee ft. Travis Scott - Motion (Music Video).mp3",
+    "Chitta Kurta (Full video) Karan Aujla feat. Gurlez Akhtar _ Deep jandu _ Punjabi Songs 2019.mp3",
+    "Daddy Yankee and Diljit Dosanjh - POKITO  (Official Music Video).mp3",
+    "David Guetta & Bebe Rexha - I'm Good (Blue) [Official Music Video].mp3",
+    "Diljit Dosanjh_ Born To Shine (Official Music Video) G.O.A.T.mp3",
+    "Finding Her (Lyrics) - Kushagra, Bharath _ Aesthetic Lyrical Video _ @NeonNazm.mp3",
+    "Gangsta - Karan Aujla Ft. YG _ Rupan Bal _ Yeah Proof (Official Music Video).mp3",
+    "Headliner ( Official Music Video ) Navaan Sandhu _ New Panjabi Songs 2026.mp3",
+    "Karan Aujla brings out Kr$na to perform YKWIM!.mp3",
+    "Laembadgini (Full Song) _ Diljit Dosanjh _ Veet Baljit _ Latest Punjabi Songs 2016 _ Speed Records.mp3",
+    "Mexico Koka _ Karan Aujla (Full Video) Mahira Sharma Latest Punjabi Song 2021.mp3",
+    "Or Bta - Sintaa (Official Music Video) _ New Haryanvi Song 2026.mp3",
+    "Proper Patola - Official Video _ Diljit Dosanjh _ Badshah.mp3",
+    "Rim (Official Video) _ Four Sins _ Old Sinners.mp3",
+    "The Kid LAROI, Justin Bieber - Stay (Lyrics).mp3",
+    "Thok Deta Beliya De Sardar Ne (Official Video) Vailiyaan De Sardaar _ Avengers Doomsday _ New Song.mp3"
+];
+
 let currentSong = new Audio();
-let songs = [];
 let currentIndex = 0;
 let currFolder = "songs";
 let lastVolume = 1;
@@ -16,28 +37,6 @@ function setSeekbar(percent) {
     if (percent > 100) percent = 100;
     document.querySelector(".seekbar-fill").style.width = percent + "%";
     document.querySelector(".circle").style.left = percent + "%";
-}
-
-async function getSongs(folder) {
-    currFolder = folder;
-
-    let a = await fetch(`/${folder}/`);
-    let response = await a.text();
-
-    let div = document.createElement("div");
-    div.innerHTML = response;
-
-    let as = div.getElementsByTagName("a");
-    let songList = [];
-
-    for (let index = 0; index < as.length; index++) {
-        const element = as[index];
-        if (element.href.endsWith(".mp3")) {
-            songList.push(element.href.split(`/${folder}/`)[1]);
-        }
-    }
-
-    return songList;
 }
 
 function showSongs(list) {
@@ -87,7 +86,7 @@ function highlightSong() {
 }
 
 function playMusic(track, pause = false) {
-    currentSong.src = `/${currFolder}/` + track;
+    currentSong.src = `./songs/${encodeURIComponent(track)}`;
 
     let displayName = decodeURIComponent(track).replace(".mp3", "");
     document.querySelector(".songinfo").innerHTML = displayName;
@@ -117,8 +116,7 @@ function findSongIndex(keyword) {
     return -1;
 }
 
-async function main() {
-    songs = await getSongs("songs");
+function main() {
     showSongs(songs);
 
     if (songs.length > 0) {
